@@ -1,0 +1,50 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pinterest Login</title>
+  <link rel="stylesheet" href="/stylesheets/style.css" />
+  <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+</head>
+<body>
+
+  <!-- Login Card -->
+  <div class="container">
+    <img src="https://i.pinimg.com/originals/d3/d1/75/d3d175e560ae133f1ed5cd4ec173751a.png" alt="Pinterest Logo" class="img1" />
+    
+    <p class="header">login account to see more</p>
+
+
+    <% if (error.length >0) { %>
+      
+        <p class="error"><%= error[0] %></p>
+      
+    <% } %>
+    
+    
+    
+    <form action="/login" method="post">
+
+     
+      <input type="text" name="username" placeholder="username" class="detail" />
+      <input type="password" name="password" placeholder="Password" class="detail" />
+      <button type="submit" class="btn int">
+        Login My Account
+      </button>
+    </form>
+
+    
+    <footer>
+      <p>
+        By continuing, you agree to Pinterest's 
+        <b>Terms of Service, Privacy Policy</b>.
+      </p>
+      <hr />
+      <a href="/">Not on Pinterest yet? <b>Sign up</b></a>
+    </footer>
+  </div>
+
+</body>
+</html>

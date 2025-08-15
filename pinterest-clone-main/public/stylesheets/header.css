@@ -1,0 +1,62 @@
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 40px;
+    background-color: rgba(45, 45, 58, 0.6); /* semi-transparent bg */
+    backdrop-filter: blur(10px);             /* glass blur effect */
+    -webkit-backdrop-filter: blur(10px);     /* for Safari */
+    color: white;
+    font-family: sans-serif;
+    position: sticky;
+    top: 0;
+    z-index: 999;
+  }
+  
+  .header h3 {
+    font-size: 1.5rem;
+    font-weight: bold;
+    margin: 0;
+  }
+  
+  .header nav {
+    display: flex;
+    gap: 30px;
+    align-items: center;
+  }
+  
+  .header nav a {
+    color: white;
+    text-decoration: none;
+    transition: 0.2s;
+  }
+  
+  .header nav a:hover {
+    text-decoration: underline;
+  }
+  
+  .logout-btn {
+    padding: 6px 12px;
+    background-color: #b91c1c; /* bg-red-700 */
+    color: white;
+    border-radius: 8px;
+    text-decoration: none;
+  }
+  
+  .logout-btn:hover {
+    background-color: #dc2626; /* hover:bg-red-600 */
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  
+  .logo {
+    height: 32px;
+    width: 32px;
+    object-fit: contain;
+    border-radius: 50px;
+    
+  }
+  

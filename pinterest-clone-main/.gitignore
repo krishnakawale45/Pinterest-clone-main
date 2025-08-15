@@ -1,0 +1,27 @@
+# Node modules (never commit)
+node_modules/
+
+# Environment files (for secrets and config)
+.env
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# OS-specific junk
+.DS_Store
+Thumbs.db
+
+# Uploaded images
+public/images/uploads/
+public/images/profilepics/
+
+# IDE configs (optional)
+.vscode/
+.idea/
+
+# Build artifacts (if any)
+dist/

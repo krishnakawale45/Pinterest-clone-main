@@ -1,0 +1,150 @@
+<%- include('partials/header') %>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Profile</title>
+  <link rel="stylesheet" href="/stylesheets/header.css">
+  <link rel="stylesheet" href="/stylesheets/profile.css">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/remixicon@2.5.0/fonts/remixicon.css" rel="stylesheet">
+</head>
+<body>
+  
+
+  <!-- Profile Card -->
+  <div id="card">
+    <div id="upper-bg">
+      <div class="profile-pic-container">
+        <img
+        <img
+        src="<%= user.dp ? '/images/profilepics/' + user.dp : '/images/defaultuser.png' %>" 
+        alt="profile-pic" class="profile-pic">
+
+        <!-- DP Upload -->
+        <form action="/upload-dp" method="POST" enctype="multipart/form-data">
+          <label for="dpUpload" class="edit-icon">
+            <i class="ri-pencil-fill"></i>
+          </label>
+          <input type="file" name="dp" id="dpUpload" class="dp-upload" accept="image/*"
+            onchange="this.form.submit()">
+        </form>
+      </div>
+    </div>
+
+    <div id="lower-bg">
+      <div class="text">
+         <!-- Full Name Editable -->
+  <!-- 👤 FULL NAME -->
+<form action="/update-profile" method="POST" class="inline-edit-form">
+  <span class="inline-display">
+    <span id="fullname-display"><%= user.fullname %></span>
+    <button type="button" class="edit-icon-btn" onclick="enableEdit('fullname')">
+      <i class="ri-pencil-fill"></i>
+    </button>
+  </span>
+  <input type="text" name="fullname" id="fullname-input" value="<%= user.fullname %>" class="edit-input" style="display:none;" />
+</form>
+
+<!-- 🔤 USERNAME -->
+<form action="/update-profile" method="POST" class="inline-edit-form">
+  <span class="inline-display">
+    <span id="username-display">@<%= user.username %></span>
+    <button type="button" class="edit-icon-btn" onclick="enableEdit('username')">
+      <i class="ri-pencil-fill"></i>
+    </button>
+  </span>
+  <input type="text" name="username" id="username-input" value="<%= user.username %>" class="edit-input" style="display:none;" />
+</form>
+
+
+
+        <!-- Upload Button -->
+        <button id="showFormBtn" class="add-post-btn">➕ Add New Post</button>
+
+        <!-- Hidden Upload Form -->
+        <form id="postForm" action="/upload" method="POST" enctype="multipart/form-data" style="display: none;">
+          <input class="caption-input" type="text" name="imagecaption" placeholder="Write a caption..." required />
+          <input class="file-input" type="file" name="file" accept="image/*" required />
+          <button class="submit-post-btn" type="submit">Submit</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Posts Section -->
+  <div class="container my-5">
+    <div class="cards flex">
+      <% user.posts.forEach(function(post) { %>
+        <div class="card" style="width: 18rem;">
+          <img src="/images/uploads/<%= post.image %>" class="card-img-top" alt="Post image">
+          <div class="card-body">
+            <h5 class="card-title"><%= post.postText %></h5>
+
+            <!-- 🗑️ Delete Post -->
+            <form action="/delete/<%= post._id %>" method="POST" onsubmit="return confirm('Are you sure you want to delete this post?');">
+              <button type="submit" class="btn btn-sm btn-danger mt-2">🗑️ Delete</button>
+            </form>
+
+            <!-- 💬 Comment Form -->
+            <form action="/comment/<%= post._id %>" method="POST" class="mt-3">
+              <input type="text" name="text" placeholder="Add a comment..." required />
+              <button type="submit" class="btn btn-sm btn-primary mt-1">Comment</button>
+            </form>
+
+            <!-- 💬 Existing Comments -->
+            <div class="mt-3">
+              <% post.comments && post.comments.forEach(c => { 
+                const commentUserId = c.user && c.user._id ? c.user._id.toString() : null;
+                const currentUserId = user && user._id ? user._id.toString() : null;
+              %>
+                <div class="d-flex justify-content-between align-items-center" style="font-size: 0.9rem;">
+                  <span>
+                    <strong>@<%= c.user && c.user.username ? c.user.username : "anonymous" %>:</strong> <%= c.text %>
+                  </span>
+                  <% if (commentUserId === currentUserId) { %>
+                    <form action="/comment/delete/<%= post._id %>/<%= c._id %>" method="POST" style="margin-left: 10px;">
+                      <button type="submit" class="btn btn-sm btn-link text-danger p-0" title="Delete comment">🗑️</button>
+                    </form>
+                  <% } %>
+                </div>
+              <% }) %>
+            </div>
+          </div>
+        </div>
+      <% }) %>
+    </div>
+  </div>
+
+  <!-- JS Toggle -->
+  <script>
+    document.getElementById("showFormBtn").addEventListener("click", function () {
+  const form = document.getElementById("postForm");
+  form.style.display = form.style.display === "none" ? "flex" : "none";
+    });
+    function enableEdit(field) {
+      const display = document.getElementById(`${field}-display`);
+      const input = document.getElementById(`${field}-input`);
+      
+      display.style.display = 'none';
+      input.style.display = 'inline-block';
+      input.focus();
+  
+      input.addEventListener('blur', () => {
+        if (input.value.trim()) {
+          input.form.submit();
+        } else {
+          input.style.display = 'none';
+          display.style.display = 'inline';
+        }
+      }, { once: true });
+      
+    }
+  </script>
+  
+  
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

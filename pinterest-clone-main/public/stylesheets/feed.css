@@ -1,0 +1,106 @@
+/* stylesheets/feed.css */
+
+/* Container for the entire feed grid */
+.feed-container {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 24px;
+	justify-content: center;
+	margin-top: 120px; /* space for fixed header */
+	padding: 0 16px 40px;
+	background-color: #f8f9fa;
+  }
+  
+  /* Each post box */
+  .box {
+	width: 100%;
+	max-width: 300px;
+	background-color: #ffffff;
+	border-radius: 16px;
+	box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+	overflow: hidden;
+	transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+  
+  .box:hover {
+	transform: translateY(-5px);
+	box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+  }
+  
+  /* Post image */
+  .box img {
+	width: 100%;
+	height: auto;
+	display: block;
+	border-bottom: 1px solid #eee;
+  }
+  
+  /* Caption and actions below the image */
+  .caption {
+	padding: 16px;
+	font-size: 1rem;
+	color: #333;
+	line-height: 1.5;
+  }
+  
+  /* Like button customization */
+  .btn-outline-danger {
+	font-size: 0.88rem;
+	padding: 6px 12px;
+	border-radius: 20px;
+	transition: background-color 0.2s, color 0.2s;
+  }
+  
+  .btn-outline-danger:hover {
+	background-color: #dc3545;
+	color: #fff;
+	border-color: #dc3545;
+  }
+  
+  /* Comment box section */
+  .comment-box {
+	margin-top: 10px;
+	border-top: 1px solid #ddd;
+	padding-top: 10px;
+  }
+  
+  /* Each comment row */
+  .comment {
+	font-size: 0.9rem;
+	margin-bottom: 6px;
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+  }
+  
+  /* Comment user and text */
+  .comment small {
+	color: #666;
+  }
+  
+  /* Comment input */
+  .comment-form input {
+	width: 100%;
+	font-size: 0.85rem;
+	padding: 4px 8px;
+	border-radius: 4px;
+	border: 1px solid #ccc;
+  }
+  
+  /* Comment submit button */
+  .comment-form button {
+	margin-top: 6px;
+	padding: 4px 10px;
+	font-size: 0.8rem;
+  }
+  
+  /* Delete comment button */
+  .delete-comment-btn {
+	background: none;
+	border: none;
+	color: #dc3545;
+	font-size: 0.8rem;
+	cursor: pointer;
+	padding-left: 10px;
+  }
+  

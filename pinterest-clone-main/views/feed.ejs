@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Pinterest Feed</title>
+
+  <link rel="stylesheet" href="/stylesheets/feed.css" />
+  <link rel="stylesheet" href="/stylesheets/header.css" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <style>
+    
+  </style>
+</head>
+
+<body>
+  <!-- Header -->
+  <%- include('partials/header') %>
+
+  <!-- Feed Container -->
+  <div class="container feed-container mt-4">
+    <% if (posts && posts.length > 0) { %>
+      <% posts.forEach(post => { %>
+        <div class="box mb-4 p-3 shadow-sm rounded border">
+          <a href="/images/uploads/<%= post.image %>" target="_blank">
+            <img src="/images/uploads/<%= post.image %>" alt="Post Image" class="img-fluid rounded" />
+          </a>
+          <div class="caption mt-2">
+            <strong><%= post.postText %></strong><br/>
+            <small class="text-muted">posted by @<%= post.users.username %></small>
+
+            <!-- Like -->
+            <form action="/like/<%= post._id %>" method="POST" style="margin-top: 10px;">
+              <button class="btn btn-sm btn-outline-danger" type="submit">
+                ❤️ Like (<%= post.likes.length %>)
+              </button>
+            </form>
+
+            <!-- Comments -->
+            <div class="comment-box mt-3">
+              <% post.comments.forEach(comment => { %>
+                <div class="comment">
+                  <span>
+                    <strong>
+                      @<%= comment.user?.username || "Unknown" %>:
+                    </strong> <%= comment.text %>
+                  </span>
+                  <% if (
+                    user && comment.user && comment.user._id &&
+                    comment.user._id.toString() === user._id.toString()
+                  ) { %>
+                    <form action="/comment/delete/<%= post._id %>/<%= comment._id %>" method="POST">
+                        <button type="submit" class="delete-comment-btn">🗑️</button>
+                      </form>
+                      
+                  <% } %>
+                </div>
+              <% }) %>
+
+              <!-- Add Comment -->
+              <form action="/comment/<%= post._id %>" method="POST" class="mt-2">
+                <input type="hidden" name="from" value="feed" />
+                <div class="input-group">
+                  <input type="text" name="text" class="form-control form-control-sm" placeholder="Add a comment..." required />
+                  <button class="btn btn-sm btn-secondary" type="submit">Post</button>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+      <% }) %>
+    <% } else { %>
+      <h3>No posts yet. Start uploading!</h3>
+    <% } %>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
